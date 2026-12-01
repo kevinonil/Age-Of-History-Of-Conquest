@@ -41,9 +41,8 @@ jobs:
 
       - name: Build all variants
         run: |
-          gradle :android:assembleNormalDebug :android:assembleNormalRelease \\
-                 :android:assembleLiteDebug :android:assembleLiteRelease \\
-                 --stacktrace 2>&1 | tee build.log
+          set -o pipefail
+          gradle :android:assembleNormalDebug :android:assembleNormalRelease :android:assembleLiteDebug :android:assembleLiteRelease --stacktrace 2>&1 | tee build.log
 
       - name: Report APK sizes
         if: success()
