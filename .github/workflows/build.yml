@@ -24,10 +24,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
+          packages: platform-tools,platforms;android-34,build-tools;34.0.0
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -37,18 +34,18 @@ jobs:
       - name: Create release keystore
         run: |
           mkdir -p android/keystore
-          keytool -genkeypair -v \
-            -keystore android/keystore/release.keystore \
-            -alias aohc \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass aohc_open_source \
-            -keypass aohc_open_source \
+          keytool -genkeypair -v \\
+            -keystore android/keystore/release.keystore \\
+            -alias aohc \\
+            -keyalg RSA -keysize 2048 -validity 10000 \\
+            -storepass aohc_open_source \\
+            -keypass aohc_open_source \\
             -dname "CN=Age Of History Of Conquest, OU=Community, O=Open Source, L=Internet, S=Internet, C=TR"
 
       - name: Build all variants
         run: |
-          gradle :android:assembleNormalDebug :android:assembleNormalRelease \
-                 :android:assembleLiteDebug :android:assembleLiteRelease \
+          gradle :android:assembleNormalDebug :android:assembleNormalRelease \\
+                 :android:assembleLiteDebug :android:assembleLiteRelease \\
                  --stacktrace 2>&1 | tee build.log
 
       - name: Report APK sizes
