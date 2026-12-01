@@ -1,6 +1,6 @@
 # Age Of History Of Conquest
 
-An open source, fully moddable grand strategy game for Android and desktop.
+A open source, fully moddable grand strategy game for Android and desktop.
 The whole world is divided into provinces, every scenario is a plain JSON file,
 and anyone can write their own scenarios, countries, maps and translations
 without touching the game code.
